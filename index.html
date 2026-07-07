@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Praneeth Kilaparthi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080c14;
+  --surface:#0f1624;
+  --border:#1e2d4a;
+  --accent:#38bdf8;
+  --accent2:#818cf8;
+  --text:#f0f6ff;
+  --muted:#6b7fa3;
+  --card:#111c2e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:0.4;pointer-events:none;z-index:0}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(56,189,248,0.08);backdrop-filter:blur(12px);background:rgba(8,12,20,0.7)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:0.5rem 1.25rem;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.78rem;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.nav-cta:hover{background:var(--accent);color:var(--bg)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.hero-tag::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent)}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.0;letter-spacing:-0.04em;margin-bottom:1rem}
+.hero-name span{color:var(--accent)}
+.hero-role{font-size:0.85rem;color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--bg);padding:0.8rem 2rem;border-radius:4px;text-decoration:none;font-size:0.8rem;font-weight:500;transition:opacity 0.2s;font-family:'DM Mono',monospace}
+.btn-primary:hover{opacity:0.85}
+.btn-outline{border:1px solid var(--border);color:var(--muted);padding:0.8rem 2rem;border-radius:4px;text-decoration:none;font-size:0.8rem;transition:all 0.2s;font-family:'DM Mono',monospace}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.code-window{background:var(--surface);border:1px solid var(--border);border-radius:12px;width:100%;max-width:420px;overflow:hidden}
+.code-bar{background:#0a1020;padding:0.75rem 1rem;display:flex;align-items:center;gap:0.5rem}
+.code-dot{width:10px;height:10px;border-radius:50%}
+.code-body{padding:1.5rem;font-size:0.78rem;line-height:2}
+.c-comment{color:#4a5a7a}
+.c-key{color:var(--accent2)}
+.c-str{color:var(--accent)}
+.c-fn{color:#f9a8d4}
+.c-num{color:#fb923c}
+.hero-stats{display:flex;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--text)}
+.stat-label{font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px}
+
+/* sections */
+section{padding:6rem 3rem;position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.section-tag{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
+.section-title{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:3rem}
+
+/* skills */
+.skills-wrap{padding:4rem 3rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-grid{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem}
+.skill-chip{padding:0.5rem 1.1rem;border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted);transition:all 0.2s;cursor:default}
+.skill-chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:border-color 0.2s,transform 0.2s;cursor:pointer;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(56,189,248,0.03) 0%,transparent 60%);opacity:0;transition:opacity 0.3s}
+.project-card:hover{border-color:rgba(56,189,248,0.4);transform:translateY(-4px)}
+.project-card:hover::before{opacity:1}
+.project-num{font-size:0.7rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.1em}
+.project-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:0.75rem}
+.project-desc{font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem}
+.project-tag{font-size:0.68rem;padding:0.25rem 0.75rem;border-radius:100px;background:rgba(56,189,248,0.08);color:var(--accent);border:1px solid rgba(56,189,248,0.15)}
+.project-link{font-size:0.75rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s}
+.project-link:hover{color:var(--accent)}
+
+/* timeline */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:2.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2.3rem;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(56,189,248,0.15)}
+.tl-year{font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.4rem}
+.tl-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.25rem}
+.tl-company{font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem}
+.tl-desc{font-size:0.78rem;color:var(--muted);line-height:1.7}
+
+/* contact */
+.contact-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;max-width:600px;margin:0 auto}
+.contact-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:1rem}
+.contact-sub{font-size:0.82rem;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{padding:0.7rem 1.5rem;border:1px solid var(--border);border-radius:6px;color:var(--muted);text-decoration:none;font-size:0.78rem;transition:all 0.2s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent)}
+.contact-email{display:block;font-family:'Syne',sans-serif;font-size:1.4rem;color:var(--accent);margin-bottom:1.5rem;text-decoration:none}
+
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;font-size:0.75rem;color:var(--muted)}
+
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{animation:fadeUp 0.6s ease both}
+.hero-name{animation:fadeUp 0.6s 0.1s ease both}
+.hero-role{animation:fadeUp 0.6s 0.2s ease both}
+.hero-btns{animation:fadeUp 0.6s 0.3s ease both}
+.hero-stats{animation:fadeUp 0.6s 0.4s ease both}
+.hero-visual{animation:fadeUp 0.6s 0.2s ease both}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cursor{display:inline-block;animation:blink 1s step-end infinite}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:7rem 1.5rem 3rem}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  section{padding:4rem 1.5rem}
+  .skills-wrap{padding:3rem 1.5rem}
+  footer{flex-direction:column;gap:0.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">pk.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Connect</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">Full-Stack Developer & AI Engineer</div>
+      <h1 class="hero-name">Praneeth<br><span>Kilaparthi.</span></h1>
+      <p class="hero-role">B.Tech CSE student at Aditya Engineering College (CGPA: 8.63/10) with 100+ DSA problems solved. Full-stack developer across frontend, backend, and DevOps, shipping distributed systems and agentic AI with React, Node.js, Docker, and Kubernetes.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">100+</div><div class="stat-label">DSA Problems</div></div>
+        <div><div class="stat-num">4+</div><div class="stat-label">Projects</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Internships</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="code-bar">
+          <div class="code-dot" style="background:#ff5f57"></div>
+          <div class="code-dot" style="background:#febc2e"></div>
+          <div class="code-dot" style="background:#28c840"></div>
+          <span style="font-size:0.7rem;color:#4a5a7a;margin-left:0.5rem">portfolio.js</span>
+        </div>
+        <div class="code-body">
+          <div><span class="c-key">const</span> <span class="c-fn">developer</span> = {</div>
+          <div>&nbsp;&nbsp;<span class="c-key">name</span>: <span class="c-str">"Praneeth Kilaparthi"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="c-key">role</span>: <span class="c-str">"Full-Stack & AI Engineer"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="c-key">stack</span>: [<span class="c-str">"React"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"Docker"</span>, <span class="c-str">"K8s"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="c-key">available</span>: <span class="c-num">true</span>,</div>
+          <div>&nbsp;&nbsp;<span class="c-fn">contact</span>: () =&gt; <span class="c-str">"praneethkilaparthi@gmail.com"</span></div>
+          <div>}<span class="cursor">_</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="skills-wrap" id="about">
+  <div class="skills-inner">
+    <div class="section-tag">Professional Snapshot</div>
+    <div class="section-title" style="margin-bottom:0">Education</div>
+    <div class="skills-grid">
+      <div class="skill-chip">B.Tech CSE — CGPA 8.63/10</div>
+      <div class="skill-chip">Open Source Contributor</div>
+      <div class="skill-chip">DSA: 100+ Problems</div>
+      <div class="skill-chip">AI/ML & Agentic Systems</div>
+      <div class="skill-chip">Full-Stack Development</div>
+      <div class="skill-chip">DevOps & Cloud Engineering</div>
+    </div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="section-tag">Career Journey</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-year">May — June 2026</div>
+      <div class="tl-title">AI Software Developer Intern</div>
+      <div class="tl-company">Technical Hub Private Limited</div>
+      <div class="tl-desc">Built Inquiro, a multimodal AI search agent on LangChain routing across 2 LLaMA models on the Groq LPU for sub-second responses. Streamed token-by-token output over Socket.io and integrated the Tavily API for source-cited answers from 5+ live sources.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">Jun 2026 — Present</div>
+      <div class="tl-title">Open Source Contributor</div>
+      <div class="tl-company">Multiple Repositories</div>
+      <div class="tl-desc">Resolved critical Docker orchestration failures to unblock automated CI/CD pipelines for community-driven projects. Engineered bug fixes and optimized REST APIs across MERN stack codebases, ensuring high-availability backend services. Executed collaborative Git workflows to diagnose issues and deliver production-ready code via successfully merged PRs.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">Jun 2026</div>
+      <div class="tl-title">Contributor & 4th Place Winner</div>
+      <div class="tl-company">Technical Hub Project Space</div>
+      <div class="tl-desc">Placed 4th of 160 teams (960+ participants) by pitching a deployable product in a 6-member team. Won the AI Excellence Award for NEXUS, a Generative AI document-intelligence platform.</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-tag">Selected Work</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01 / Featured</div>
+      <div class="project-name">Inquiro: Real-Time Multimodal AI Search Agent</div>
+      <div class="project-desc">Multimodal AI search agent routing queries across LLaMA 3.3 + 3.2 Vision on Groq LPU via LangChain, streaming sub-second responses over Socket.io. Integrated Tavily API for live, source-cited markdown answers; deployed on Vercel.</div>
+      <div class="project-tags"><span class="project-tag">LangChain</span><span class="project-tag">LLaMA</span><span class="project-tag">Groq</span><span class="project-tag">Vercel</span></div>
+      <a href="https://github.com/Praneeth1136/inquiro" class="project-link" target="_blank">View project →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-name">Capstone: Multi-Agent AI Sandbox Orchestration Engine</div>
+      <div class="project-desc">Distributed microservice engine on Node.js/Express backend to orchestrate specialized AI coding agents. Provisioned dedicated Kubernetes Pod + Service per session via Node.js K8s API client, isolating concurrent workloads. Containerized with Docker and deployed on Kubernetes with Ingress, RBAC, and Skaffold CI/CD.</div>
+      <div class="project-tags"><span class="project-tag">Node.js</span><span class="project-tag">Kubernetes</span><span class="project-tag">Docker</span><span class="project-tag">Skaffold</span></div>
+      <a href="https://github.com/Praneeth1136/Captstone.git" class="project-link" target="_blank">View project →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-name">DevTinder: Full-Stack Developer Networking Platform</div>
+      <div class="project-desc">Full-stack platform with real-time chat (Socket.io, MongoDB), exposing 12+ secure REST APIs and cutting invalid requests by 40%. Protected endpoints with JWT sessions and deployed backend on AWS EC2 with Nginx at 99% uptime.</div>
+      <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">Node.js</span><span class="project-tag">MongoDB</span><span class="project-tag">AWS</span></div>
+      <a href="https://github.com/Praneeth1136/DevTinder_Main.git" class="project-link" target="_blank">View project →</a>
+    </div>
+  </div>
+</section>
+
+<div class="skills-wrap" id="skills">
+  <div class="skills-inner">
+    <div class="section-tag">Technical Toolkit</div>
+    <div class="section-title" style="margin-bottom:0">Skills & Tools</div>
+    <div class="skills-grid">
+      <div class="skill-chip">LangChain</div><div class="skill-chip">React</div>
+      <div class="skill-chip">Node.js</div><div class="skill-chip">Express</div>
+      <div class="skill-chip">MongoDB</div><div class="skill-chip">Python</div>
+      <div class="skill-chip">Docker</div><div class="skill-chip">Kubernetes</div>
+      <div class="skill-chip">AWS</div><div class="skill-chip">Linux</div>
+      <div class="skill-chip">Tailwind CSS</div><div class="skill-chip">Next.js</div>
+      <div class="skill-chip">PostgreSQL</div><div class="skill-chip">Redis</div>
+      <div class="skill-chip">JWT</div><div class="skill-chip">Socket.io</div>
+      <div class="skill-chip">GitHub Actions</div><div class="skill-chip">Skaffold</div>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-tag" style="justify-content:center;display:flex">Let's collaborate</div>
+    <div class="contact-title">Collaborate on a project?</div>
+    <div class="contact-sub">I'm actively seeking internships and full-time opportunities. Currently available for freelance work and collaborative projects. Reach out and let's build something impactful together.</div>
+    <a href="mailto:praneethkilaparthi@gmail.com" class="contact-email">praneethkilaparthi@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/praneeth-986bab325/" class="contact-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Praneeth1136" class="contact-link" target="_blank">GitHub</a>
+      <a href="https://adv-portfolio-sable.vercel.app/" class="contact-link" target="_blank">Portfolio</a>
+      <a href="https://leetcode.com/u/Praneethkilaparthi/" class="contact-link" target="_blank">LeetCode</a>
+      <a href="https://www.codechef.com/users/praneeth1136" class="contact-link" target="_blank">CodeChef</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Praneeth Kilaparthi</span>
+  <span>Built with passion and purpose</span>
+</footer>
+
+</body>
+</html>
